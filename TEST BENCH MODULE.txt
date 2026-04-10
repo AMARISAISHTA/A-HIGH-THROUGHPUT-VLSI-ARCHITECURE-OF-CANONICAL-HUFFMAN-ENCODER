@@ -1,0 +1,172 @@
+`timescale 1ns/1ps
+module tb_huffman_encoder;
+  reg clk;
+  reg rst;
+  reg [7:0] symbol_stream;
+  wire [15:0] huffman_code;
+  wire done;
+  // DUT
+  huffman_encoder_top dut (
+    .clk(clk),
+    .rst(rst),
+    .symbol_stream(symbol_stream),
+    .huffman_code(huffman_code),
+    .done(done)
+  );
+  // Clock generation (10ns period)
+  initial begin
+    clk = 1'b0;
+    forever #5 clk = ~clk;
+  end
+  // ===============================
+  // MONITORING SECTION (Console)
+  // ===============================
+  // Prints whenever any of these signals change
+  initial begin
+    $monitor("T=%0t | clk=%b rst=%b symbol_stream=%0d (0x%0h) | huffman_code=%0h done=%b",
+              $time, clk, rst, symbol_stream, symbol_stream, huffman_code, done);
+  end
+  // Prints on every positive clock edge (cycle-by-cycle)
+  always @(posedge clk) begin
+    $display("POSEDGE T=%0t | rst=%b symbol_stream=%0d (0x%0h) | huffman_code=%0h done=%b",
+              $time, rst, symbol_stream, symbol_stream, huffman_code, done);
+  end
+  // Optional waveform dump (mainly for Icarus/GTKWave, not needed in Vivado)
+  initial begin
+    // $dumpfile("tb_huffman_encoder.vcd");
+    // $dumpvars(0, tb_huffman_encoder);
+  end
+  // ===============================
+  // STIMULUS
+  // ===============================
+  integer i;
+  initial begin
+    rst = 1'b1;
+    symbol_stream = 8'd0;
+
+    #20;        // reset high for 20ns
+    rst = 1'b0;
+    // Feed 256 symbols
+//    for (i = 0; i < 256; i = i + 1) begin
+//      @(posedge clk);
+//      symbol_stream = i;
+//    end
+      @(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h42;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h65;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h13;@(posedge clk);
+      symbol_stream = 8'h11;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h99;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h1;@(posedge clk);
+      symbol_stream = 8'h17;@(posedge clk);
+      symbol_stream = 8'h78;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h62;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h69;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h90; @(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h42;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h65;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h13;@(posedge clk);
+      symbol_stream = 8'h11;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h99;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h1;@(posedge clk);
+      symbol_stream = 8'h17;@(posedge clk);
+      symbol_stream = 8'h78;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h62;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h69;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h90; @(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h42;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h65;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h13;@(posedge clk);
+      symbol_stream = 8'h11;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h99;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h1;@(posedge clk);
+      symbol_stream = 8'h17;@(posedge clk);
+      symbol_stream = 8'h78;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h62;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h69;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h90; @(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h42;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h65;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h13;@(posedge clk);
+      symbol_stream = 8'h11;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h99;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h1;@(posedge clk);
+      symbol_stream = 8'h17;@(posedge clk);
+      symbol_stream = 8'h78;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h62;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h69;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h90; @(posedge clk);   
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h42;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h12;@(posedge clk);
+      symbol_stream = 8'h65;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h13;@(posedge clk);
+      symbol_stream = 8'h11;@(posedge clk);
+      symbol_stream = 8'h10;@(posedge clk);
+      symbol_stream = 8'h99;@(posedge clk);
+      symbol_stream = 8'h14;@(posedge clk);
+      symbol_stream = 8'h1;@(posedge clk);
+      symbol_stream = 8'h17;@(posedge clk);
+      symbol_stream = 8'h78;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h62;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h69;@(posedge clk);
+      symbol_stream = 8'h60;@(posedge clk);
+      symbol_stream = 8'h90;
+
+    // Wait for completion
+    wait(done == 1'b1);
+    $display("? DONE at time %0t | FINAL huffman_code=%0h", $time, huffman_code);
+    #50;
+    $finish;
+  end
+endmodule
